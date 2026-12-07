@@ -1,7 +1,5 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "reviewers": ["team:nunki"],
   "pinDigests": true,
   "customManagers": [
     {
@@ -22,6 +20,15 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/coreruleset/modsecurity-crs"],
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>[a-z\\-]+)-(?<build>\\d+)$"
+    },
+    {
+      "matchUpdateTypes": ["patch", "digest"],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "reviewers": ["team:nunki"],
+      "automerge": false
     },
     {
       "matchPackageNames": ["ghcr.io/coreruleset/modsecurity-crs"],
@@ -46,11 +53,6 @@
       "matchPackageNames": ["ghcr.io/coreruleset/modsecurity-crs"],
       "matchUpdateTypes": ["major"],
       "labels": ["renovate", "dependency", "bump:major"]
-    },
-    {
-      "matchPackageNames": ["ghcr.io/coreruleset/modsecurity-crs"],
-      "matchUpdateTypes": ["patch", "digest"],
-      "automerge": true
     }
   ]
 }
