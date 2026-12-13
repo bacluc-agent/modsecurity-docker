@@ -24,6 +24,7 @@ jobs:
           import re
 
           workflow = Path(".github/workflows/push.yml").read_text()
+          assert "flavor: latest=false" in workflow
           version = re.search(r"^  CRS_VERSION: (\S+)$", workflow, re.MULTILINE).group(1)
           tags_block = re.search(r"^          tags: \|\n((?:            .*\n)+)", workflow, re.MULTILINE).group(1)
           tag_specs = [line.strip() for line in tags_block.splitlines()]
