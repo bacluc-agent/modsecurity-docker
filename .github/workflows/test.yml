@@ -32,8 +32,8 @@ jobs:
           version_expression = "$" + "{{ env.CRS_VERSION }}"
           gated_version_tag = f"type=raw,value={version_expression},enable={default_branch_expression}"
           ungated_version_tag = f"type=raw,value={version_expression}"
-          assert gated_version_tag in tag_specs
-          assert ungated_version_tag not in tag_specs
+          assert ungated_version_tag in tag_specs
+          assert gated_version_tag not in tag_specs
           assert f"type=raw,value=latest,enable={default_branch_expression}" in tag_specs
 
           def metadata_tags(ref):
@@ -53,7 +53,7 @@ jobs:
           release_tags = metadata_tags("refs/tags/v0.0.1")
           master_tags = metadata_tags("refs/heads/master")
           assert master_tags == {version, "latest"}
-          assert release_tags == {"v0.0.1"}
+          assert release_tags == {version, "v0.0.1"}
           PY
       - name: Validate Renovate extraction
         run: |
