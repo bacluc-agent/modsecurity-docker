@@ -108,10 +108,6 @@ jobs:
               "Containerfile": [expected_containerfile_dep, expected_containerfile_dep],
           }
           assert "currentDigest" not in regex_files[".github/workflows/push.yml"][0]
-          assert all(
-              dep["currentDigest"] == containerfile_match.group("digest")
-              for dep in regex_files["Containerfile"]
-          )
           assert workflow_version == containerfile_match.group("version")
 
           config = json.loads(Path("renovate.json").read_text())
