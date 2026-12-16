@@ -105,7 +105,7 @@ jobs:
               ".github/workflows/push.yml": [
                   {"depName": package_name, "currentValue": workflow_version}
               ],
-              "Containerfile": [expected_containerfile_dep, expected_containerfile_dep],
+              "Containerfile": [expected_containerfile_dep],
           }
           assert "currentDigest" not in regex_files[".github/workflows/push.yml"][0]
           assert workflow_version == containerfile_match.group("version")
