@@ -18,6 +18,7 @@ jobs:
         run: |
           [ $(docker inspect apache --format='{{.State.Running}}') = 'true' ]
       - name: Assert release-tag metadata safety
+        if: always()
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -56,6 +57,7 @@ jobs:
           assert release_tags == {version, "v0.0.1"}
           PY
       - name: Validate Renovate extraction
+        if: always()
         run: |
           set -o pipefail
           npx --yes --package renovate renovate-config-validator
